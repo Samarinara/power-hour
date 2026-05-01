@@ -109,7 +109,9 @@ function renderAddEntryModal() {
               placeholder="e.g. Design, Development, Meeting"
               required
               autocomplete="off"
+              list="type-suggestions"
             />
+            <datalist id="type-suggestions"></datalist>
           </div>
 
           <div class="form-group">
@@ -244,6 +246,8 @@ function renderEntryList(state) {
     selectionBar.classList.remove('visible');
     fab.style.display = '';
   }
+
+  updateTypeSuggestions(entries);
 
   if (entries.length === 0) {
     container.innerHTML = `
@@ -601,6 +605,16 @@ function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str;
   return div.innerHTML;
+}
+
+function updateTypeSuggestions(entries) {
+  const datalist = document.getElementById('type-suggestions');
+  if (!datalist) return;
+
+  const types = [...new Set(entries.map(e => e.type))].sort();
+  datalist.innerHTML = types
+    .map(type => `<option value="${escapeHtml(type)}">`)
+    .join('');
 }
 
 let toastTimeout;
